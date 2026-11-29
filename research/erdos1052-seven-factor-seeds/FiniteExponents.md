@@ -1,0 +1,7 @@
+# All 256 small exponents in the exact balance
+
+Suppose a unitary perfect number has only one repeated odd prime, 3, occurring seven times. Write m for the exponent of two. The pinned project Lean kernel proves that m exceeds 255. For each value from 0 through 255 a chain of at most ten forced primes already supplies too many copies of one prime. The certificates require 595 forced-prime steps in total. Their 283 directly used primes reach 198 bits. All primality, divisibility and product checks are verified in Lean. [Complete proof](SeedPassSmall255.lean)
+
+The starting prime lists and recursive primality data come from @nocluetoday's [published computation](https://github.com/nocluetoday/open-math-agents/tree/67c2f6836e8a17816ab6cce97be8a812400b5119/research/Erdos1052/nocluetoday/exponent-seven-certificates). The short local obstructions suffice on their own, so the new proof does not require complete factorizations of all the initial numbers.
+
+Combining the small cases with the modulus-32 gap gives a contradiction whenever 8 divides m. Lean verifies this entire implication with exactly one explicit mathematical hypothesis, the modulus-32 product inequality from the [search description](README.md). The exhaustive integer search establishes that hypothesis computationally. The standalone file includes both parts and imports only the public project reduction. [Combined implication](SeedPassEight.lean)
