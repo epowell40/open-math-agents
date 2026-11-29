@@ -1,0 +1,7 @@
+# Removing a distinguished prime that other primes use
+
+Let P be a set of primes satisfying the seven-factor divisibility condition from the original reduction. Suppose q belongs to P, exceeds 547, and is 2 modulo 3. Remove q. If a remaining prime p has q dividing p+1, remove p as well and repeat from p. Each prime can have only one such user because the right side of the divisibility condition is squarefree away from 2 and 3. Consecutive removed primes x and y satisfy y+1 ≥ 2x. The process terminates and keeps all the fixed primes.
+
+Removing this chain divides the product of the factors (p+1)/p by at most (q+1)/(q−1). The remaining set satisfies the six-factor condition. This argument works even if q occurs in another prime's successor, which the abstract seven-factor problem allows.
+
+If the six-factor inequality holds at exponent 69, a failure of the seven-factor inequality at exponent 256 can have no such q reaching 2^70. The general proof applies whenever the large power B is at least 2T²+3T, where T is the power in the six-factor inequality. In the Fermat branch with multiplier above 2048 the level is then at most 56. The six-factor upper bound at 69 is an explicit hypothesis of this machine-checked implication. [Lean proof](SeedPassPath.lean) · [Exact independent calculation of the six-factor bound](https://github.com/epowell40/open-math-agents/blob/5aaf0affaecd1d22f53b9a57e6ce269282ce59fb/research/erdos1052-six-unit-bound/check_six_unit_gap.py) · [Original reduction](https://github.com/lefttosolve2/open-math-agents/pull/50413)
