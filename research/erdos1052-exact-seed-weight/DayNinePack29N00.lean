@@ -1,0 +1,41 @@
+import DayFermatEngineSound
+import DayNineArithmetic29B000
+
+namespace OMA.FermatBudgetScreen.Nine
+open OMA.FermatBudgetScreen
+set_option maxRecDepth 96000
+set_option maxHeartbeats 20000000
+set_option Elab.async false
+
+private theorem piece29_0 : Clear 29 17179869185 19327352832 32768 :=
+  @engine_blocks 29 17179869185 19327352832 9 64 test_piece29_0
+
+private theorem piece29_32768 : Clear 29 633335877468161 19327352832 32768 :=
+  @engine_blocks 29 633335877468161 19327352832 9 64 test_piece29_32768
+
+private theorem piece29_65536 : Clear 29 1266654575067137 19327352832 32768 :=
+  @engine_blocks 29 1266654575067137 19327352832 9 64 test_piece29_65536
+
+private theorem piece29_98304 : Clear 29 1899973272666113 19327352832 18176 :=
+  @engine_blocks 29 1899973272666113 19327352832 7 142 test_piece29_98304
+
+private theorem piece29_116480 : Clear 29 2251267237740545 19327352832 28 :=
+  @engine_scan 29 2251267237740545 19327352832 28 test_piece29_116480
+
+private theorem merge29_0_65536 : Clear 29 17179869185 19327352832 65536 :=
+  @combine 29 17179869185 19327352832 32768 32768 piece29_0 piece29_32768
+
+private theorem merge29_98304_18204 : Clear 29 1899973272666113 19327352832 18204 :=
+  @combine 29 1899973272666113 19327352832 18176 28 piece29_98304 piece29_116480
+
+private theorem merge29_65536_50972 : Clear 29 1266654575067137 19327352832 50972 :=
+  @combine 29 1266654575067137 19327352832 32768 18204 piece29_65536 merge29_98304_18204
+
+private theorem merge29_0_116508 : Clear 29 17179869185 19327352832 116508 :=
+  @combine 29 17179869185 19327352832 65536 50972 merge29_0_65536 merge29_65536_50972
+
+theorem block29_0 : Clear 29 17179869185 19327352832 116508 := merge29_0_116508
+
+
+end OMA.FermatBudgetScreen.Nine
+#print axioms OMA.FermatBudgetScreen.Nine.block29_0
