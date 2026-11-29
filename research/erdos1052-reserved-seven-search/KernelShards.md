@@ -1,0 +1,9 @@
+# Replaying the full calculation in the proof kernel
+
+The original-root evaluator run is complete. The same calculation can also be split into **7,090 ordinary Lean proof files** so that the proof kernel checks the arithmetic in each subtree. The first four files passed locally, including one that imports and uses its child's result. The remaining files and the final root theorem still need their kernel runs. [Generator](make_kernel_shards.py) · [First proof](ReservedShard00000.lean) · [First proof with a checked child](ReservedShard00001.lean)
+
+With Python, SymPy and GNU coreutils available, create a hint file with `python3 make_full_hints.py hints.txt`. Generate the tree index with `python3 make_kernel_shards.py survey shards`, then write the proof sources with `python3 make_kernel_shards.py emit shards --hints hints.txt`. Use `--first N --count M` on the last command to generate a smaller range. The index records each file's children. The generator places the root last.
+
+In the pinned project environment, compile DayReservedExec and place its output on the Lean import path. Compile generated files in ascending order, or compile independent files in parallel once their children have passed. For example, start a shell with `lake env bash` from the project root. Inside the output directory, with that directory also on the import path, use `lean -j 1 -o ReservedShard00000.olean ReservedShard00000.lean`. Finally compile ReservedFullKernel. Its statement fixes the exact initial state used by the mathematical proof. The files use ordinary kernel reduction and print the assumptions of the resulting theorem.
+
+The partition covers the same 1,047,121 states as the unpartitioned computation. A child can be reused only at its exact checked state, and each supplied divisor and numerical bound is tested again. [Full-run result and attribution](FullEvenComputation.md)
