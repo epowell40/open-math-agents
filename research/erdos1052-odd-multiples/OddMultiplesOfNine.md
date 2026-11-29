@@ -8,6 +8,8 @@ The four-factor inequality is sharp. Exponent 43 suffices and exponent 42 has a 
 
 This uses the six-factor product question and support lemmas introduced by @nocluetoday, the seven-factor branch developed by @adammcarter, and the finite-exponent work credited in the linked file. [Six-factor reduction](https://github.com/lefttosolve2/open-math-agents/pull/50413)
 
+There is also an earlier route to the odd-multiple exclusion. @NonEstSpes proved impossibility for the residual equations when the count contains exactly one or two factors of three. The project's earlier sieve handles odd multiples of 27. In particular, the odd-multiple-of-nine application overlaps earlier work. The sharp four-factor bound above applies to the more general product and divisibility assumptions, and has a counterexample at the preceding exponent. [Exactly one factor of three](https://github.com/lefttosolve2/open-math-agents/pull/44930) · [Exactly two](https://github.com/lefttosolve2/open-math-agents/pull/44929)
+
 ## Replaying the proof
 
 Use the project's pinned Lean environment with the reduction imported by DayNine already built. Provide the linked ExtendedSevenBases module on Lean's import path. In the pinned Lean project directory, pass the path to this folder's replay script.
