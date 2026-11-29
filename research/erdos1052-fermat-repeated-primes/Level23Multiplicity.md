@@ -1,0 +1,7 @@
+# Level 23 forces at least 2,048 copies of the only repeated odd prime
+
+Write $m$ for the exponent of 2 in a unitary perfect number. Suppose $2^{23}$ divides $m$ exactly, meaning $2^{24}$ does not divide it. The earlier level table shows that, if only one odd prime repeats, it must be 167772161. Its multiplicity is divisible by **2,048**. The earlier table established divisibility by 128. [New theorem](DayDeeper23.lean) · [Earlier table, scope and credits](NineteenMultiplier.md)
+
+The missing step comes from the prime $p=1598335132922881$. It divides $167772161^{128}+1$, and 17 divides $p+1$. The earlier factor-chain argument forbids 17 in this situation. That rules out a multiplicity congruent to 128 modulo 256. The checked exclusions for the following three levels then give divisibility by 2,048. Lean verifies the primality statement, both divisibilities and the implication for the original number. An elliptic-curve factor search found the witness. [Prime certificate](DayDeepPowerPrimes.lean) · [Earlier three exclusions](DayPower23.lean)
+
+The argument builds on the repeated-prime work of @adammcarter, the project's Fermat-factor tables and the earlier exclusion using the prime 5. Replay in the pinned project environment by compiling the previous table, followed by DayDeepPowerPrimes and DayDeeper23. [Original project discussion and references](https://github.com/lefttosolve2/open-math-agents/pull/915#issuecomment-7258437580)
