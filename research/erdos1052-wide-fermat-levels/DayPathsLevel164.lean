@@ -1,0 +1,38 @@
+import DayFermatPaths
+import DayWidePathPrimes
+import DaySparseOrder
+
+namespace OMA.FermatPaths.Level164
+
+private theorem path0 {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (level : padicValNat 2 n%(2*2^164)=2^164) (keep : Preserves n {17,343390041044181900054983258125842173093877961821829176754177}) :
+    3^2∣n := by
+  have e2_343390041044181900054983258125842173093877961821829176754177 := seed (r:=343390041044181900054983258125842173093877961821829176754177) level (by decide +kernel)
+  have m343390041044181900054983258125842173093877961821829176754177 := member h (two_member h) OMA.WidePathPrimes.p343390041044181900054983258125842173093877961821829176754177 (by decide) e2_343390041044181900054983258125842173093877961821829176754177
+  have s343390041044181900054983258125842173093877961821829176754177 := preserved_shift (keep 343390041044181900054983258125842173093877961821829176754177 (by decide) m343390041044181900054983258125842173093877961821829176754177 (by decide))
+  have e343390041044181900054983258125842173093877961821829176754177_17 := (by decide : 17∣343390041044181900054983258125842173093877961821829176754177+1).trans s343390041044181900054983258125842173093877961821829176754177
+  have m17 := member h m343390041044181900054983258125842173093877961821829176754177 OMA.FermatPathPrimes.p17 (by decide) e343390041044181900054983258125842173093877961821829176754177_17
+  have s17 := preserved_shift (keep 17 (by decide) m17 (by decide))
+  exact square h m17 OMA.FermatPathPrimes.p3 (by decide) ((by decide : 3^2∣17+1).trans s17)
+
+theorem restriction {n z : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (level : padicValNat 2 n%(2*2^164)=2^164) (only : Only n z) :
+    z∈({3,17,343390041044181900054983258125842173093877961821829176754177} : Finset ℕ) := by
+  have g0 := guard_of_path h.2.ne' only OMA.FermatPathPrimes.p3 (by decide) (path0 h level)
+  have all : z∈(insert 3 ({17,343390041044181900054983258125842173093877961821829176754177} : Finset ℕ)) := g0
+  exact (show (insert 3 ({17,343390041044181900054983258125842173093877961821829176754177} : Finset ℕ))=({3,17,343390041044181900054983258125842173093877961821829176754177} : Finset ℕ) by decide) ▸ all
+
+
+theorem refined {n z : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (level : padicValNat 2 n%(2*2^164)=2^164)
+    (only : Only n z) : z∈({3,17} : Finset ℕ) := by
+  have hz := restriction h level only
+  simp only [Finset.mem_insert,Finset.mem_singleton] at hz
+  rcases hz with rfl|rfl|rfl
+  · decide
+  · decide
+  · have bad := sparse_order h only OMA.WidePathPrimes.p343390041044181900054983258125842173093877961821829176754177 (by decide) (by decide : 4≤164) level
+    exact False.elim ((by decide : ¬(343390041044181900054983258125842173093877961821829176754177%3=2)) bad.1)
+
+end OMA.FermatPaths.Level164
+#print axioms OMA.FermatPaths.Level164.restriction
+#print axioms OMA.FermatPaths.Level164.refined
