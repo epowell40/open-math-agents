@@ -1,0 +1,18 @@
+import DayFastExec
+
+namespace OMA.FiveFactorGap.Search
+open scoped BigOperators
+set_option maxRecDepth 64000
+set_option maxHeartbeats 180000000
+
+def qstate573 : State := ⟨1048573,[43, 103, 127, 9343, 131071, 507901, 1048447, 1048573],1,11507814156871916982966563509048575425119247723392701348383293440,5756549133031324039035472752701340921936178564820402583699436795⟩
+theorem qchecked573 : QuickCertified qstate573 := quickReplay (fun _ => false) (by intro s h; contradiction) 44 qstate573 (by decide +kernel)
+
+def qstate574 : State := ⟨1048573,[43, 103, 127, 131071, 507901, 896927, 1048447, 1048573],0,10321680736094814755698233875043920658901356622047168835002730618552320,5163204344242386376359969469662155609089450831608669228189784746228965⟩
+theorem qchecked574 : QuickCertified qstate574 := quickReplay (fun _ => false) (by intro s h; contradiction) 44 qstate574 (by decide +kernel)
+
+def qstate575 : State := ⟨2096893,[103, 127, 131071, 507901, 803497, 1048573, 2096893],1,19388942238200217107716853629095477490488144907981916042197526669985872609280,9698905888899051180745341331319343410382981276377347601630000092630812638695⟩
+theorem qchecked575 : QuickCertified qstate575 := quickReplay (fun _ => false) (by intro s h; contradiction) 44 qstate575 (by decide +kernel)
+
+end OMA.FiveFactorGap.Search
+#print axioms OMA.FiveFactorGap.Search.qchecked575
