@@ -1,0 +1,9 @@
+# Seventeen is excluded in the exponent-seven case
+
+Suppose a unitary perfect number has exactly one odd prime whose square divides it, and that prime is 3 with exponent seven. Then 17 does not divide the number. [Lean theorem](NightNoSeventeen.lean)
+
+The earlier support theorem forces nine particular primes and at least one of 37 and 43. Adding 17 in the branch containing 37 already makes the required product too large. In the branch containing 43, the eleven prescribed primes use six of the seven available factors of 3. The remaining arithmetic search has 327 states and 22,429 candidate rows. Its five proof files check in Lean's kernel. The result for 17 uses neither a Fermat trial-range assumption nor the million-state computational exclusion. [Earlier support proof and source package](https://github.com/epowell40/open-math-agents/blob/32297cef91855925aabd1b0084a07bc58b9ec32d/research/erdos1052-five-fermat-tests/FiveFermatTests.md) · [Final arithmetic check](Night17Piece004.lean)
+
+The starting-state lemma allows the same search to begin with any known set of primes. A prime already used in one shifted factor cannot be used again, since its square would divide the original number. The proof keeps the exact link between the prime set and the original number. [Starting-state proof](NightSevenStart.lean)
+
+To replay, use the pinned project environment and the earlier source package linked above. After unpacking its Lean sources, place these seven Lean files beside them and compile NightNoSeventeen with its imports. The checker reports only propext, Classical.choice and Quot.sound. The underlying product reduction is due to @nocluetoday and uses the project's earlier work on the unitary divisor balance. [Upstream reduction](https://github.com/lefttosolve2/open-math-agents/pull/50413)
