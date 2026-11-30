@@ -1,0 +1,16 @@
+# A sixth unitary perfect number needs a repeated part exceeding one quadrillion
+
+Keep all copies of every prime that appears at least twice in a unitary perfect number. If their product is at most **1,000,000,000,000,000**, then the number is one of the five known examples. This applies even when the number itself is far larger. [What the repeated part records](OneNumber.md) · [Earlier one-trillion proof](Trillion.md)
+
+We first prove that any sixth example must have at least sixteen copies of two, and cannot have exactly seventeen. This combines @ChristFollower873461's merged classification through thirteen with the separately checked exclusions of fourteen, fifteen and seventeen. Removing sixteen copies of two from the repeated part leaves each prime with exponent zero or at least two. The repeated part of any new example is therefore 65,536 times a square times a cube. [Bridge to the original problem](NightQuadFinalBridge.lean) · [Fourteen-copy certificate](https://github.com/epowell40/open-math-agents/blob/df7408ebbbae360c48be4db1f3f420b10519c697/research/erdos1052-binary-exponent-certificates/Exponent14.md) · [Official classification through thirteen](https://github.com/lefttosolve2/open-math-agents/blob/87114239b2c3612d15a2d62a0e82ecb70e725756/proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H2.R3.H1.lean)
+
+The calculation checks 316,636 square-and-cube pairs representing 264,768 different repeated products. The last quotient row covers the rounded-up endpoint. An independent greatest-prime reconstruction recovered just the known 24-digit number in the compressed enumeration. The smaller powers of two account for the other four examples. [Coverage argument](NightQuadConditional.lean) · [Search generator](make_quad_certificate.py)
+
+Lean 4.33.1 checked 3,797 arithmetic and final files. A second audit recalculated the fingerprint of every source and compiled output, read all theorem logs and verified the final theorem OMA.PerfectRecovery.classify1000000000000000. The aggregate fingerprint is 8d43ba77f3620cadeeff953bebb531819653fcd20bd19984fbb5ee9f7a12c879.
+
+## Reproduce the calculation
+
+Use the pinned project environment and the parent reductions described in the earlier replay. Compile the published fourteen-copy certificate in its own directory. Run the commands below from the pinned Lake environment, setting the variables to your downloaded research directory, project checkout, and dedicated build directories. The thirteen-copy helper checks all six original project sources against their Git fingerprints. [Pinned project setup](https://github.com/epowell40/open-math-agents/blob/f12f31d10905b8121707d817f6198c9aa163e495/research/erdos1052-seven-factor-proof/PrepareProject.md) · [Through-thirteen import builder](prepare_thirteen.py) · [Quadrillion replay](replay_quadrillion.py)
+
+    python3 "$PACKAGE/prepare_thirteen.py" --project "$PROJECT" --work "$BUILD/thirteen"
+    python3 "$PACKAGE/replay_quadrillion.py" --work "$BUILD/quadrillion" --thirteen "$BUILD/thirteen" --fourteen "$BUILD/fourteen"
