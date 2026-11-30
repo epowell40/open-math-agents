@@ -1,0 +1,13 @@
+# A sixth unitary perfect number would need its repeated prime powers to multiply to more than one trillion
+
+Factor a number into primes. Keep every prime that appears at least twice, with all its copies, and multiply what you kept. If the number is unitary perfect and that product is at most 1,000,000,000,000, the number is one of the five known examples. The result puts no upper limit on the size of the whole number. For example, the known 24-digit solution passes this test because its repeated prime powers multiply to 163,840,000. [Formal setup](NightScaledConclusion.lean) · [Recovery of the five examples](OneNumber.md)
+
+An earlier classification for small powers of two forces any new example to have at least twelve copies of two and rules out exactly thirteen. Its repeated part therefore has the form 4096 times a square times a cube. Checking this smaller set required 39,293 pairs of inputs, representing 33,027 different products. Among these larger-power candidates, independent reconstruction returned only the known 24-digit solution. The earlier small-power classification accounts for the other examples. [Proof of the smaller search](NightScaledShape.lean) · [Project proof through thirteen by @ChristFollower873461](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R1.H2.R3.H1.lean)
+
+Lean 4.33.1 checked 535 files of arithmetic plus two final files. A separate audit reread all 537 sources, compiled outputs and theorem logs. The final theorem is OMA.PerfectRecovery.classify1000000000000. The aggregate SHA-256 is fc3fd36367f2968a323a5fa2eaedcc8617ef3fc6fcbf86e754727829495d1b8d. [Exact coverage rules](NightScaledWindows.lean) · [Arithmetic generator](make_scaled_certificate.py)
+
+From the pinned project environment with the Erdős 1052 parent reductions available, download this directory and run the following command. Use an empty work directory. [Project import setup](https://github.com/epowell40/open-math-agents/blob/f12f31d10905b8121707d817f6198c9aa163e495/research/erdos1052-seven-factor-proof/PrepareProject.md) · [Replay program](replay_trillion.py)
+
+    lake env python3 /absolute/path/to/replay_trillion.py --work /absolute/path/to/empty-directory
+
+The compressed search uses our independent check of exponents 1 through 11 and 13. The project's earlier classification through 13 is due to @ChristFollower873461. Earlier work on these numbers includes Subbarao and Wall. [Small-exponent checker](NightBinaryResult.lean) · [Wall's paper](https://doi.org/10.4153/CMB-1975-021-9)
