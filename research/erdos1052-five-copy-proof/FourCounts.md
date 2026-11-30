@@ -1,0 +1,19 @@
+# Four possible counts through 800
+
+Suppose 3 is the only odd prime that repeats in a unitary perfect number, and the number is different from 90. If the number of copies of 3 is at most 800, then the count must be **11, 13, 19 or 764**. In particular, the list through 763 has just three entries. This is a list of necessary conditions. The proof gives no example at any of those four counts. [Final theorem and the three-count corollary](NightThreeCounts800.lean)
+
+The five-copy and seven-copy certificates remove the final two extra counts through 200 in the earlier project sieve. For counts from 201 through 800, we use already checked contributions by other Left to Solve participants. Joining the two ranges gives the single conclusion above. [Five-copy and seven-copy results](https://github.com/epowell40/open-math-agents/blob/04d5b94e2cdfe211942f93ce9a54f1e23a91e8b2/research/erdos1052-five-copy-proof/TwoCases.md) · [Assembly of the higher range](NightProjectRange800.lean)
+
+| Range | Project results used |
+| --- | --- |
+| 201–500 | @adammcarter narrows the range to six candidates and rules out 359, 362, 446 and 487. [Sieve](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean) · [Four exclusions](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.lean) |
+| 458 and 499 | @Salofe excludes 458 and @adammcarter excludes 499. [458-copy proof](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1.lean) · [499-copy proof](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.lean) |
+| 501–800 | @adammcarter narrows the possibilities to 577 and 764, then excludes 577. [Sieve](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean) · [577-copy proof](https://github.com/lefttosolve2/open-math-agents/blob/7dfd818adf1bc330874c079405da805255d2db95/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean) |
+
+## Replay
+
+First complete the five-copy, seven-copy and joint proofs in their pinned Lean 4.33.1 environment. Keep the joint build directory and both certificate builds and their support on the Lean search path. Point the command below at a separate upstream checkout at revision **7dfd818adf1bc330874c079405da805255d2db95**, the earlier project import build containing the `OMAReductions` directory, and an empty output directory. [Joint proof setup](https://github.com/epowell40/open-math-agents/blob/04d5b94e2cdfe211942f93ce9a54f1e23a91e8b2/research/erdos1052-five-copy-proof/TwoCases.md) · [Upstream checkout](https://github.com/lefttosolve2/open-math-agents/tree/7dfd818adf1bc330874c079405da805255d2db95) · [Replay program](replay_three_counts.py)
+
+    python3 "$PACKAGE/replay_three_counts.py" --project "$UPSTREAM" --imports "$IMPORTS" --work "$NEW_BUILD"
+
+The program verifies the fingerprints of the six upstream sources before using them. Two official stand-alone submissions export the same entry-point name. The replay gives those entry points distinct names, keeping the proof bodies intact, so they can be loaded together. It checks the two pertinent upstream declarations and the three conclusions in the added files. Their assumption reports contain only the project's standard axioms.
