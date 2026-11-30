@@ -28,7 +28,8 @@ def check_module(work, name, env):
         raise RuntimeError(f"{name} failed, see {log}")
     required = set(re.findall(r"^#print axioms (\S+)", source.read_text(), re.M))
     audits = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", message)
-    if {theorem for theorem, _ in audits} != required:
+    independent = set(re.findall(r"'([^']+)' does not depend on any axioms", message))
+    if ({theorem for theorem, _ in audits} | independent) != required:
         raise ValueError(f"Missing axiom report in {log}")
     for theorem, assumptions in audits:
         if set(map(str.strip, assumptions.split(","))) - ALLOWED:
