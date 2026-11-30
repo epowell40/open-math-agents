@@ -1,0 +1,9 @@
+# The five-copy and seven-copy branches together
+
+Suppose 3 is the only odd prime that repeats in a unitary perfect number. Apart from 90, if there are at most 200 copies of 3, there must be exactly 11, 13 or 19 copies. This narrows the list of possibilities. Whether any of those three possibilities actually occurs remains open in this argument. [Combined Lean theorem](NightTwoCases.lean)
+
+The earlier project sieve reduced the possibilities through 200 to the known example 90 and five candidate counts. The two complete certificates remove the counts 5 and 7. Combining them also proves H1 of the earlier project reduction that grouped both cases into one question. [Earlier sieve](https://github.com/lefttosolve2/open-math-agents/blob/87114239b2c3612d15a2d62a0e82ecb70e725756/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean) · [Five-copy certificate](https://github.com/epowell40/open-math-agents/blob/9895e890c4b97e14dac28c3756616fdacb2c580d/research/erdos1052-five-copy-proof/FiveCopies.md) · [Seven-copy certificate](https://github.com/epowell40/open-math-agents/blob/cd8d68f34961481848f77a82e2d4c13fdecf2249/research/erdos1052-seven-factor-proof/CompleteSeven.md)
+
+To reproduce the joint result, verify both linked certificates in the pinned Lean 4.33.1 environment. Add both completed build directories and their support directories to LEAN_PATH. Compile NightTwoCasesBridge.lean followed by NightTwoCases.lean. Both final theorems use only propext, Classical.choice and Quot.sound. [Combination with the project sieve](NightTwoCasesBridge.lean)
+
+Credit for the underlying reductions goes to the Left to Solve contributors, including @nocluetoday, @aroth01, @ryansolves and @futurum-dev. The individual certificate pages give the mathematical details and credits for each branch.
