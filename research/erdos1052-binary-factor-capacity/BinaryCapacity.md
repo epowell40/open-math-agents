@@ -1,19 +1,19 @@
 # How large must a prime factor of the binary component be?
 
-Suppose a positive integer equals half the sum of its unitary divisors. A divisor is unitary when it shares no prime factor with its complementary divisor. Write the integer as a power of two times an odd number, and let (m) be the exponent of two. This note bounds the part of (2^m+1) that can be made from small primes. It applies to every unitary perfect number in the Erdős #1052 formalization.
+Suppose a positive integer equals half the sum of its unitary divisors. A divisor is unitary when it shares no prime factor with its complementary divisor. Write the integer as a power of two times an odd number, and let $m$ be the exponent of two. This note bounds the part of $2^m+1$ that can be made from small primes. It applies to every unitary perfect number in the Erdős #1052 formalization.
 
-For example, 87,360 factors as (2^6\cdot3\cdot5\cdot7\cdot13). Its odd primes all occur once. At the cutoff eight, the theorem forces a prime greater than eight in (2^6+1). Here (65=5\cdot13), so that prime is 13.
+For example, 87,360 factors as $2^6\cdot3\cdot5\cdot7\cdot13$. Its odd primes all occur once. At the cutoff eight, the theorem forces a prime greater than eight in $2^6+1$. Here $65=5\cdot13$, so that prime is 13.
 
 ## Statement
 
-Choose an integer (b\ge 0). Write (\pi(b)) for the number of primes at most (b). Let (A) be the sum of the **full exponents** of the odd primes at most (2^b) that occur at least twice in the original number. If (d\mid 2^m+1), then at most (\pi(b)+A) prime factors of (d), counted with multiplicity, are at most (2^b). In particular:
+Choose an integer $b\ge 0$. Write $\pi(b)$ for the number of primes at most $b$. Let $A$ be the sum of the **full exponents** of the odd primes at most $2^b$ that occur at least twice in the original number. If $d\mid 2^m+1$, then at most $\pi(b)+A$ prime factors of $d$, counted with multiplicity, are at most $2^b$. In particular:
 
-- If every prime dividing (d) is at most (2^b), then (d\le 2^{b(\pi(b)+A)}).
-- If (b(\pi(b)+A)\le m), at least one prime dividing both the original number and (2^m+1) exceeds (2^b).
+- If every prime dividing $d$ is at most $2^b$, then $d\le 2^{b(\pi(b)+A)}$.
+- If $b(\pi(b)+A)\le m$, at least one prime dividing both the original number and $2^m+1$ exceeds $2^b$.
 
 ## Why it works
 
-For every odd prime (p\le 2^b) occurring exactly once, the divisor-sum formula supplies a factor (p+1). Unless (p+1) is a power of two, it consumes at least one odd prime factor at most (2^b). When (p+1=2^e), primality of (p) forces (e) to be prime, and (e\le b). At most (\pi(b)) of the primes (p) have this exception. Counting the odd prime factors available on the two sides of the divisor-sum identity gives the stated bound.
+For every odd prime $p\le 2^b$ occurring exactly once, the divisor-sum formula supplies a factor $p+1$. Unless $p+1$ is a power of two, it consumes at least one odd prime factor at most $2^b$. When $p+1=2^e$, primality of $p$ forces $e$ to be prime, and $e\le b$. At most $\pi(b)$ of the primes $p$ have this exception. Counting the odd prime factors available on the two sides of the divisor-sum identity gives the stated bound.
 
 ## Rechecking
 
