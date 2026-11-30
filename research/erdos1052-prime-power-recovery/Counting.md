@@ -6,6 +6,8 @@ For example, there are at most three million unitary perfect numbers whose repea
 
 ## Proof
 
+Subbarao previously proved that unitary perfect numbers have density zero. Hagis and Lord credited him in their study of unitary harmonic numbers, where they also counted by separating the powerful and squarefree parts. Here the formal bound counts solutions by the size of the repeated part alone. [Hagis and Lord, proof of Theorem 3 and following remark](https://doi.org/10.2307/2039834) · [Guy and Klee, p. 1117](https://doi.org/10.2307/2316321)
+
 Keep all copies of each prime that repeats and discard primes that occur only once. The resulting product uniquely determines a unitary perfect number. Every such product has the form $a^2b^3$ with positive integers $a,b$. Consequently the number of possible answers is at most the number of pairs with $a^2b^3\le K$. Counting more than one representation of a product only increases this upper bound. [Recovery proof](OneNumber.md) · [Square-times-cube lemma](NightPowerfulRange.lean) · [Golomb on powerful numbers](https://doi.org/10.1080/00029890.1970.11992598)
 
 For fixed $b$, there are at most $\sqrt{K}/(b\sqrt b)$ choices of $a$. The $b=1$ term is at most $\sqrt K$. For $b\ge2$, the factor $1/(b\sqrt b)$ is at most $2(1/\sqrt{b-1}-1/\sqrt b)$. Adding these differences cancels the intermediate terms, contributing at most another $2\sqrt K$. Lean checks the finite sum, including $K=0$. [Exact finite enumeration](NightProfileCounting.lean) · [Square-root estimate](NightProfileDensity.lean)
